@@ -1,0 +1,119 @@
+﻿@* Model - określa typ danych przekazywanych z kontrolera do widoku - lista towarów IEnumerable *@
+@model IEnumerable<OfficeEmpire.Data.Data.Store.Product>
+
+@* ViewData i Layout - ustawienia strony *@
+@{
+    ViewData["Title"] = "Store";
+    Layout = "~/Views/Shared/_StoreLayout.cshtml";
+}
+
+@* Sekcja stylów - dodaje CSS tylko dla tej strony *@
+@section Styles {
+    <link rel="stylesheet" href="~/css/store.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+    <h1 class="text-center mb-4">@ViewBag.BrowseProducts</h1>
+
+    <!-- Display subcategories with sub-subcategories -->
+    @if (ViewBag.Subcategories != null)  @* ViewBag - dane z kontrolera, sprawdzay czy istnieją podkategorie *@
+    {
+        <div class="row">
+
+            @foreach (var sub in ViewBag.Subcategories) @* Pętla przez podkategorie *@
+            {
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">@sub.Name</h5>
+                        </div>
+                        <div class="card-body">
+                            @if (sub.SubSubcategories != null && sub.SubSubcategories.Count > 0) @* Czy są pod-podkategorie? *@
+                            {
+                                <ul class="list-group list-group-flush">
+                                    @foreach (var subsub in sub.SubSubcategories)
+                                    {
+                                        <li class="list-group-item border-0 py-2 px-0">
+                                            <a href="@Url.Action("Products", "Store", new { id = subsub.IdSubSubcategory })" 
+                                               class="text-decoration-none d-block">
+                                                <i class="bi bi-chevron-right small me-2"></i>@subsub.Name
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <p class="text-muted mb-0">No subcategories</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Display products with new design -->
+    @if (Model != null && Model.Any())   @* Sprawdź czy są produkty *@
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+                    <div class="product-card">
+                        <div class="product-header">
+                           @*  @if (!string.IsNullOrEmpty(product.Description) && product.Description.Contains("promotion"))
+                            {
+                                <div class="product-badge">Promotion</div>
+                            } *@
+                            <button class="favorite-btn" onclick="toggleFavorite(this)">
+                                <i class="bi bi-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="product-image">
+                            @if (!string.IsNullOrEmpty(product.PhotoUrl))
+                            {
+                                <img src="@product.PhotoUrl" alt="@product.Name">
+                            }
+                            else
+                            {
+                                <div class="no-image">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="product-info">
+                           @*  <h3 class="product-name">@product.Name</h3> *@
+                            <h3 class="product-name">
+                                <a href="/Store/ProductDetails/@product.IdProduct">@product.Name</a>
+                            </h3>
+                            <p class="product-code">Code: @product.Code</p>
+
+                            <div class="product-price">
+                                <span class="price-value">@product.Price.ToString("0.##")</span>
+                                <span class="price-currency">$/pc</span>
+                            </div>
+
+                            <div class="delivery-info">
+                                <i class="bi bi-truck"></i>
+                                <span>@ViewBag.days</span>
+                            </div>
+
+                            <div class="product-actions">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn minus" onclick="updateQuantity(this, -1)">-</button>
+                                    <input type="text" class="quantity-input" value="1" min="1" readonly>
+                                    <button class="quantity-btn plus" onclick="updateQuantity(this, 1)">+</button>
+                                </div>
+                                <button class="buy-btn" onclick="addToCartFromIndex(@product.IdProduct, this)">@ViewBag.Buy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+

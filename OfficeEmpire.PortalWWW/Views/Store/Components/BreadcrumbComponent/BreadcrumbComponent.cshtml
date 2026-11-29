@@ -1,0 +1,38 @@
+﻿@model OfficeEmpire.Data.Data.Store.SubSubcategory
+
+@if (Model != null)
+{
+    <style>
+        .breadcrumb-link {
+            color: #666; /* Szary jako kolor domyślny */
+            text-decoration: none;
+        }
+
+            .breadcrumb-link:hover {
+                color: #000 !important; /* Po najechaniu zmienia się na czarny */
+                text-decoration: underline !important;
+            }
+    </style>
+
+    <div class="mb-3" style="font-size: 0.9rem;">
+        <a asp-controller="Home" asp-action="Index" class="breadcrumb-link">
+            <i class="bi bi-house"></i>
+        </a>
+        <span> / </span>
+
+        @if (Model.Subcategory?.ProductType != null)
+        {
+            <a asp-controller="Store" asp-action="Subcategories" asp-route-id="@Model.Subcategory.ProductType.IdProductType"
+               class="breadcrumb-link">@Model.Subcategory.ProductType.Name</a>
+            <span> / </span>
+        }
+
+        @if (Model.Subcategory != null)
+        {
+            <span style="color: #666;">@Model.Subcategory.Name</span>
+            <span> / </span>
+        }
+
+        <span style="color: #666; font-weight: normal;">@Model.Name</span>
+    </div>
+}

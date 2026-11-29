@@ -1,0 +1,484 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+/*-----------------------------------------------
+ * PODSTAWOWE ELEMENTY STRONY
+ * BASIC PAGE ELEMENTS
+ *-----------------------------------------------*/
+
+/* Podstawowy kolor dla linków na stronie.
+   Basic color for links on the page. */
+a {
+    color: #0077cc;
+}
+
+    /* Styl dla marki nawigacyjnej - zapewnia zawijanie tekstu i wyśrodkowanie. 
+   Style for navbar brand - ensures text wrapping and centering. */
+    a.navbar-brand {
+        white-space: normal; /* Pozwala tekstowi się zawijać / Allows text to wrap */
+        text-align: center; /* Centruje tekst / Centers text */
+        word-break: break-all; /* Pozwala łamać słowa w dowolnym miejscu / Allows breaking words at any point */
+    }
+
+/* Główny układ strony z flexboxem - zapewnia minimialną wysokość i układ kolumnowy.
+   Main page layout with flexbox - ensures minimum height and column layout. */
+body {
+    min-height: 100vh; /* Minimalna wysokość to 100% wysokości viewport / Minimum height is 100% of viewport height */
+    display: flex; /* Używa layoutu flexbox / Uses flexbox layout */
+    flex-direction: column; /* Układa elementy w kolumnie / Arranges elements in a column */
+    overflow-x: hidden; /* Ukrywa poziomy scrollbar / Hides horizontal scrollbar */
+    margin: 0; /* Usuwa domyślne marginesy / Removes default margins */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Kontener do organizacji paska bocznego i głównej zawartości - używa flexboxa.
+   Container for organizing sidebar and main content - uses flexbox. */
+.page-container {
+    display: flex; /* Używa layoutu flexbox dla poziomego układu / Uses flexbox for horizontal layout */
+    flex: 1; /* Zajmuje dostępną przestrzeń / Takes up available space */
+    overflow: hidden;
+}
+
+/* Ustawia maksymalną szerokość strony jak w intranecie.
+   Sets the maximum page width as in the intranet. */
+.wrapper {
+    max-width: 1440px; /* lub 1320px jak Bootstrap / or 1320px like Bootstrap */
+    margin: 0 auto; /* Centruje kontener / Centers the container */
+    width: 100%;
+}
+
+/*-----------------------------------------------
+ * PRZYCISKI I ELEMENTY FORMULARZY
+ * BUTTONS AND FORM ELEMENTS
+ *-----------------------------------------------*/
+
+/* Style dla podstawowego przycisku - kolor tła i obramowania.
+   Styles for the primary button - background and border color. */
+.btn-primary {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}
+
+/* Zielone podświetlenie dla pól formularzy podczas fokusa.
+   Green highlighting for form fields during focus. */
+.form-control:focus {
+    border-color: #3d8b3d !important;
+    box-shadow: 0 0 0 0.25rem rgba(61, 139, 61, 0.25) !important;
+}
+
+/* Style dla przycisku akceptacji polityki - rozmiar czcionki i wysokość linii.
+   Styles for the policy acceptance button - font size and line height. */
+button.accept-policy {
+    font-size: 1rem;
+    line-height: inherit;
+}
+
+/* Dostosowania przycisku konta - efekt hover i focus.
+   Account button adjustments - hover and focus effect. */
+.account-btn:hover, .account-btn:focus {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/*-----------------------------------------------
+ * NAWIGACJA I MENU
+ * NAVIGATION AND MENUS
+ *-----------------------------------------------*/
+
+/* Style dla aktywnych elementów nawigacji tabletowej.
+   Styles for active pill navigation elements. */
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}
+
+/* Style dla elementów rozwijanego menu - kolor tekstu.
+   Styles for dropdown menu items - text color. */
+.dropdown-item, .dropdown-item:hover, .dropdown-item:focus, .dropdown-item:active {
+    color: #000 !important;
+    text-decoration: none;
+}
+
+    /* Dodaje podkreślenie przy najechaniu na element rozwijanego menu.
+   Adds underline on hover for dropdown menu items. */
+    .dropdown-item:hover {
+        text-decoration: underline;
+        background-color: transparent;
+    }
+
+/* Style dla elementów rozwijanych z licznikami - układ flex.
+   Styles for dropdown items with counters - flex layout. */
+.with-counter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/*-----------------------------------------------
+ * EFEKTY WIZUALNE I OBRAMOWANIA
+ * VISUAL EFFECTS AND BORDERS
+ *-----------------------------------------------*/
+
+/* Dodaje górną granicę o określonym kolorze.
+   Adds a top border with a specific color. */
+.border-top {
+    border-top: 1px solid #e5e5e5;
+}
+
+/* Dodaje dolną granicę o określonym kolorze.
+   Adds a bottom border with a specific color. */
+.border-bottom {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Dodaje efekt cienia do elementu.
+   Adds a shadow effect to an element. */
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+/* Dostosowanie niestandardowego kontenera - tło i obramowanie.
+   Custom container adjustments - background and border. */
+.custom-container {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/*-----------------------------------------------
+ * IKONY I TOOLTIPS
+ * ICONS AND TOOLTIPS
+ *-----------------------------------------------*/
+
+/* Stylizacja ikon w pasku nawigacyjnym - rozmiar czcionki.
+   Styling for navbar icons - font size. */
+.bi {
+    font-size: 1.25rem;
+}
+
+/* Efekty hover dla ikon - zmiana koloru po najechaniu.
+   Hover effects for icons - color change on hover. */
+a:hover .bi {
+    color: #198754 !important; /* Używa koloru sukcesu Bootstrapa / Using Bootstrap's success color */
+    transition: color 0.2s ease-in-out;
+}
+
+/* Zapewnienie minimalnego obszaru klikalności dla ikon.
+   Ensure minimum clickable area for icons. */
+a i.bi {
+    min-width: 24px;
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Minimalne style dla interakcji z ikonami - animacja.
+   Minimal styles for icon interactions - animation. */
+.icon-hover {
+    transition: transform 0.2s ease;
+}
+
+    /* Efekt powiększenia ikony po najechaniu.
+   Icon enlargement effect on hover. */
+    .icon-hover:hover {
+        transform: scale(1.1);
+        color: #0056b3 !important;
+    }
+
+    /* Kolor ikon w trybie hover.
+   Icon color in hover mode. */
+    .icon-hover i {
+        color: #1e3a5f; /* ciemny niebieski jak na obrazku / dark blue as in the picture */
+    }
+
+/* Style dla tooltipów - tło i kolor tekstu.
+   Styles for tooltips - background and text color. */
+.tooltip-inner {
+    background-color: #1e3a5f;
+    color: white;
+    font-size: 0.9rem;
+}
+
+/* Styl strzałki tooltipa.
+   Tooltip arrow style. */
+.tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+    border-bottom-color: #1e3a5f;
+}
+
+/* Pozycjonowanie plakietek dla liczników powiadomień.
+   Badge positioning for notification counters. */
+.position-relative .badge {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.4rem;
+}
+
+/*-----------------------------------------------
+ * PASEK BOCZNY (SIDEBAR)
+ * SIDEBAR
+ *-----------------------------------------------*/
+
+/* SIDEBAR - ujednolicone style - tło, wymiary, i układ.
+   SIDEBAR - unified styles - background, dimensions, and layout. */
+.sidebar {
+    background-color: #e0f7e0; /* Jasne zielone tło / Light green background color */
+    width: 280px;
+    height: 100vh; /* Pełna wysokość widoku / Full viewport height */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+    overflow-y: auto; /* Automatyczny scrollbar / Automatic scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: #a4d9a4 #e0f7e0;
+    flex-shrink: 0; /* Zapobiega kurczeniu się sidebar / Prevents sidebar from shrinking */
+    position: sticky; /* Utrzymuje sidebar w miejscu podczas przewijania / Keeps sidebar in place during scrolling */
+    top: 0; /* Przykleja na górze / Sticks to the top */
+    z-index: 1000; /* Aby był nad innymi elementami / To be above other elements */
+}
+
+/* Nagłówki sekcji - rozmiar, kolor i transformacja tekstu.
+   Section headings - size, color and text transformation. */
+.sidebar-heading {
+    font-size: 0.75rem;
+    letter-spacing: 0.05rem;
+    color: #5a5a5a;
+    text-transform: uppercase;
+    font-weight: 400;
+    padding: 1rem 1rem 0.5rem 1rem;
+    margin-bottom: 0;
+    border-bottom: 1px solid #d0ebd0;
+}
+
+/* Kontener dla menu - zajmuje dostępną przestrzeń.
+   Container for menu - takes up available space. */
+.sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+/* Kontenery sekcji menu - margines dolny.
+   Menu section containers - bottom margin. */
+.menu-section {
+    margin-bottom: 10px;
+}
+
+/* Usunięcie domyślnych marginesów z list elementów.
+   Removal of default margins from list elements. */
+.sidebar .nav {
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+}
+
+/* Ustawienia dla elementów nawigacji - marginesy i szerokość.
+   Settings for navigation items - margins and width. */
+.sidebar .nav-item {
+    margin: 0;
+    width: 100%;
+}
+
+/* Style dla linków menu - kolor, padding i przejścia.
+   Styles for menu links - color, padding and transitions. */
+.sidebar .nav-link {
+    color: #212529 !important; /* Zawsze czarny tekst / Always black text */
+    padding: 0.6rem 1rem;
+    text-decoration: none;
+    display: flex !important;
+    align-items: center !important;
+    transition: all 0.2s;
+    border-radius: 0;
+    margin: 2px 0;
+    width: 100%;
+}
+
+    /* Ikony - zawsze po lewej stronie - rozmiar i pozycjonowanie.
+   Icons - always on the left side - size and positioning. */
+    .sidebar .nav-link i {
+        color: #3d8b3d;
+        font-size: 1.25rem;
+        width: 24px;
+        height: 24px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px !important; /* Zwiększony odstęp od tekstu / Increased space from text */
+        flex-shrink: 0;
+        order: -1 !important; /* Zawsze na początku / Always at the beginning */
+    }
+
+    /* Tekst po ikonie - styl czcionki i obsługa przepełnienia.
+   Text after icon - font style and overflow handling. */
+    .sidebar .nav-link span {
+        font-weight: 600;
+        color: #212529; /* Czarny tekst / Black text */
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis; /* Dodaje kropki gdy tekst jest za długi / Adds dots when text is too long */
+        margin-left: 0 !important; /* Bez dodatkowego marginesu / Without additional margin */
+    }
+
+    /* Aktualizacja efektu hover dla elementów menu - zmiana tła.
+   Update of hover effect for menu items - background change. */
+    .sidebar .nav-link:hover {
+        background-color: #3d8b3d; /* Ciemniejszy zielony jako tło / Darker green as background */
+    }
+
+        /* Zmiana koloru tekstu i ikony przy hover.
+   Change of text and icon color on hover. */
+        .sidebar .nav-link:hover i,
+        .sidebar .nav-link:hover span {
+            color: #614E8A !important; /* Fioletowy tekst i ikona / Purple text and icon */
+        }
+
+    /* Styl dla aktywnych elementów menu - ciemniejsze tło.
+   Style for active menu items - darker background. */
+    .sidebar .nav-link.active {
+        background-color: #2d682d; /* Jeszcze ciemniejszy zielony dla aktywnych / Even darker green for active items */
+    }
+
+        /* Kolor tekstu i ikony dla aktywnych elementów.
+   Text and icon color for active elements. */
+        .sidebar .nav-link.active i,
+        .sidebar .nav-link.active span {
+            color: #614E8A !important; /* Fioletowy tekst dla aktywnych / Purple text for active items */
+        }
+
+/* Stylizacja niestandardowego paska przewijania - szerokość.
+   Custom scrollbar styling - width. */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Tło ścieżki paska przewijania.
+   Background of the scrollbar track. */
+.sidebar::-webkit-scrollbar-track {
+    background: #e0f7e0;
+}
+
+/* Stylizacja kciuka paska przewijania - kolor i zaokrąglenie.
+   Styling of the scrollbar thumb - color and rounding. */
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: #a4d9a4;
+    border-radius: 4px;
+    border: 2px solid #e0f7e0;
+}
+
+/*-----------------------------------------------
+ * GŁÓWNA ZAWARTOŚĆ
+ * MAIN CONTENT
+ *-----------------------------------------------*/
+
+/* GŁÓWNA ZAWARTOŚĆ - kluczowe dla układu - elastyczna szerokość i przewijanie.
+   MAIN CONTENT - key to layout - flexible width and scrolling. */
+.main-content {
+    flex: 1; /* Zajmuje dostępną przestrzeń / Takes available space */
+    padding: 20px;
+    overflow-y: auto; /* Dodaje pionowy scrollbar gdy potrzeba / Adds vertical scrollbar when needed */
+    height: 100%;
+    background-color: #ffffff;
+}
+
+/*-----------------------------------------------
+ * STOPKA
+ * FOOTER
+ *-----------------------------------------------*/
+
+/* Style dla stopki - pozycjonowanie i wygląd.
+   Styles for the footer - positioning and appearance. */
+.footer {
+    padding: 15px 0;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e5e5e5;
+    text-align: center;
+    margin-top: auto; /* Przesuwa stopkę na dół / Pushes footer to the bottom */
+    position: relative;
+    width: 100%;
+}
+
+    /* Ustawia maksymalną szerokość i centruje kontener stopki.
+   Sets maximum width and centers the footer container. */
+    .footer .container {
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+/*-----------------------------------------------
+ * MEDIA QUERIES - RESPONSYWNOŚĆ
+ * MEDIA QUERIES - RESPONSIVENESS
+ *-----------------------------------------------*/
+
+/* Poprawa odstępów na urządzeniach mobilnych.
+   Improving spacing on mobile devices. */
+@media (max-width: 576px) {
+    .badge {
+        font-size: 0.5rem !important;
+        padding: 0.2rem 0.35rem !important;
+    }
+}
+
+/* Dostosowania responsywne dla małych ekranów - zmiana kierunku flexboxa.
+   Responsive adjustments for small screens - change of flexbox direction. */
+@media (max-width: 767.98px) {
+    .page-container {
+        flex-direction: column;
+    }
+
+    /* Zmiana pozycjonowania i wymiarów sidebara na mobilnych.
+       Change of positioning and dimensions of sidebar on mobile. */
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        max-height: 300px; /* Ograniczenie wysokości na mobilnych / Height limit on mobile */
+    }
+
+    /* Dostosowanie wysokości głównej zawartości na mobilnych.
+       Adjustment of main content height on mobile. */
+    .main-content {
+        height: auto;
+    }
+
+    /* Zwiększenie paddingu linków menu na mobilnych.
+       Increase of menu link padding on mobile. */
+    .sidebar .nav-link {
+        padding: 0.8rem 1rem; /* Większy padding w wersji mobilnej / Larger padding in mobile version */
+    }
+}
+
+/* Średnie ekrany - sidebar tylko z ikonami - zmniejszona szerokość.
+   Medium screens - icon-only sidebar - reduced width. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .sidebar {
+        width: 64px;
+    }
+
+    /* Ukrycie tekstu nagłówków sekcji na średnich ekranach.
+       Hiding section heading text on medium screens. */
+    .sidebar-heading {
+        font-size: 0;
+        padding: 0.5rem;
+        text-align: center;
+    }
+
+    /* Ukrycie tekstu przy ikonach na średnich ekranach.
+       Hiding text next to icons on medium screens. */
+    .sidebar .nav-link span {
+        display: none;
+    }
+
+    /* Dostosowanie ikon na średnich ekranach - usunięcie marginesu i zwiększenie rozmiaru.
+       Adjustment of icons on medium screens - removal of margin and size increase. */
+    .sidebar .nav-link i {
+        margin-right: 0 !important;
+        font-size: 1.5rem;
+        width: 100%;
+    }
+
+    /* Wyśrodkowanie linków nawigacyjnych na średnich ekranach.
+       Centering navigation links on medium screens. */
+    .sidebar .nav-link {
+        justify-content: center !important;
+        padding: 0.75rem;
+    }
+}

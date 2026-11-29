@@ -1,0 +1,152 @@
+﻿@model IEnumerable<OfficeEmpire.Data.Data.Store.Product>
+@{
+    ViewData["Title"] = "Promotions";
+    Layout = "~/Views/Shared/_StoreLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/store.css" asp-append-version="true" />
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-success">
+                <h2><i class="bi bi-percent me-2"></i>@ViewBag.PromotionsText</h2>
+                <p>@ViewBag.Savemoney</p>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
+                    @{
+                        var promotion = ((List<OfficeEmpire.Data.Data.Store.Promotion>)ViewBag.Promotions)
+                        .FirstOrDefault(p => p.IdProduct == product.IdProduct);
+                        var isActive = promotion != null && promotion.StartDate <= DateTime.Now && promotion.EndDate >= DateTime.Now;
+                        var isComingSoon = promotion != null && promotion.StartDate > DateTime.Now;
+                        var discountedPrice = promotion != null ? product.Price * (1 - promotion.DiscountPercent / 100) : product.Price;
+                    }
+
+                    <div class="product-card">
+                        <div class="product-header">
+                            @if (promotion != null)
+                            {
+                                if (isActive)
+                                {
+                                    <span class="product-badge">-@promotion.DiscountPercent% OFF</span>
+                                }
+                                else if (isComingSoon)
+                                {
+                                    <span class="product-badge" style="background-color: #17a2b8;">COMING SOON</span>
+                                }
+                            }
+                            <button class="favorite-btn" onclick="toggleFavorite(this)">
+                                <i class="bi bi-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="product-image">
+                            @if (!string.IsNullOrEmpty(product.PhotoUrl))
+                            {
+                                <img src="@product.PhotoUrl" alt="@product.Name" />
+                            }
+                            else
+                            {
+                                <div class="no-image">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="product-info">
+                            @if (product.Supplier != null)
+                            {
+                                <div class="product-code">@product.Supplier.SupplierName</div>
+                            }
+
+                            <h3 class="product-name">
+                                <a href="/Store/ProductDetails/@product.IdProduct" class="text-decoration-none text-dark">@product.Name</a>
+                            </h3>
+                            <div class="product-code">Code: @product.Code</div>
+
+                            @if (promotion != null)
+                            {
+                                <div class="promotion-description mb-2">
+                                    <small class="text-success fw-bold">
+                                        <i class="bi bi-tag me-1"></i>@promotion.PromotionName
+                                    </small>
+                                    <br>
+                                    <small class="text-muted">@promotion.Description</small>
+                                </div>
+                            }
+
+                            <div class="product-price">
+                                @if (promotion != null)
+                                {
+                                    <div class="d-flex align-items-center">
+                                        @if (isActive)
+                                        {
+                                            <span class="price-value text-danger me-2">@discountedPrice.ToString("0.##")</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="price-value text-success me-2">@discountedPrice.ToString("0.##")</span>
+                                        }
+                                        <span class="text-decoration-line-through text-muted">@product.Price.ToString("0.##")</span>
+                                        <span class="price-currency">$/pc</span>
+                                    </div>
+                                    @if (isComingSoon)
+                                    {
+                                        <br>
+                                        <small class="text-info">Starts: @promotion.StartDate.ToString("dd/MM/yyyy")</small>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="price-value">@product.Price.ToString("0.##")</span>
+                                    <span class="price-currency">$/pc</span>
+                                }
+                            </div>
+
+                            <div class="delivery-info">
+                                <i class="bi bi-truck"></i>
+                                <span>@ViewBag.delivery</span>
+                            </div>
+                        </div>
+
+                        <div class="product-actions">
+                            <div class="quantity-control">
+                                <button class="quantity-btn minus" onclick="updateQuantity(this, -1)" @(isComingSoon ? "disabled" : "")>-</button>
+                                <input type="text" class="quantity-input" value="1" min="1" readonly @(isComingSoon ? "disabled" : "")>
+                                <button class="quantity-btn plus" onclick="updateQuantity(this, 1)" @(isComingSoon ? "disabled" : "")>+</button>
+                            </div>
+                            @if (isComingSoon)
+                            {
+                                <button class="buy-btn disabled" disabled>@ViewBag.ComingSoon</button>
+                            }
+                            else
+                            {
+                                <button class="buy-btn" onclick="addToCartFromPromotions(@product.IdProduct, this)">@ViewBag.Buy</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <h4>@ViewBag.NoPromotions</h4>
+                    <p>@ViewBag.backsoon</p>
+                    <a href="/Store" class="btn btn-primary">@ViewBag.Browse</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

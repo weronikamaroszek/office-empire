@@ -1,0 +1,72 @@
+﻿@model IEnumerable<OfficeEmpire.Data.Data.CMS.News>
+
+<!-- Cards Section -->
+<div class="container mt-5">
+    <div class="row g-4">
+        @{
+            // Znajdź kartę "Affordable" (pozycja 1)
+            var affordableCard = Model?.FirstOrDefault(n => n.Position == 1);
+            if (affordableCard != null)
+            {
+                <div class="col-md-6">
+                    <div class="card border-0 h-100">
+                        <div class="row g-0 h-100">
+                            <!-- Na ekranach XS i SM tekst będzie na górze, obrazek na dole -->
+                            <div class="col-12 col-lg-6 order-1 order-lg-1 p-4 bg-custom-green rounded-3 rounded-lg-start rounded-lg-end-0">
+                                <h2 class="fw-bold mb-3">@affordableCard.Title</h2>
+                                <ul class="list-unstyled mb-3">
+                                    @foreach (var point in affordableCard.Content.Split('|'))
+                                    {
+                                        <li class="mb-3 fw-semibold d-flex align-items-start">
+                                            <i class="bi bi-check-lg text-success me-2"></i>
+                                            <span>@point</span>
+                                        </li>
+                                    }
+                                </ul>
+                                <a href="#" class="text-decoration-none text-dark fw-bold d-flex align-items-center">
+                                    @affordableCard.LinkTitle
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                            <div class="col-12 col-lg-6 order-2 order-lg-2">
+                                <img src="/content/card1.png" class="img-fluid h-100 w-100 rounded-3 rounded-lg-start-0 rounded-lg-end object-fit-cover" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            // Znajdź kartę "Simple" (pozycja 2)
+            var simpleCard = Model?.FirstOrDefault(n => n.Position == 2);
+            if (simpleCard != null)
+            {
+                <div class="col-md-6">
+                    <div class="card border-0 h-100">
+                        <div class="row g-0 h-100">
+                            <!-- Na ekranach XS i SM tekst będzie na górze, obrazek na dole -->
+                            <div class="col-12 col-lg-6 order-1 order-lg-1 p-4 bg-custom-green rounded-3 rounded-lg-start rounded-lg-end-0">
+                                <h2 class="fw-bold mb-3">@simpleCard.Title</h2>
+                                <ul class="list-unstyled mb-3">
+                                    @foreach (var point in simpleCard.Content.Split('|'))
+                                    {
+                                        <li class="mb-3 fw-semibold d-flex align-items-start">
+                                            <i class="bi bi-check-lg text-success me-2"></i>
+                                            <span>@point</span>
+                                        </li>
+                                    }
+                                </ul>
+                                <a href="#" class="text-decoration-none text-dark fw-bold d-flex align-items-center">
+                                    @simpleCard.LinkTitle
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                            <div class="col-12 col-lg-6 order-2 order-lg-2">
+                                <img src="/content/card2.png" class="img-fluid h-100 w-100 rounded-3 rounded-lg-start-0 rounded-lg-end object-fit-cover" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

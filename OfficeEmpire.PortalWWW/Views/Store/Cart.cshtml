@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Cart";
+    Layout = "~/Views/Shared/_StoreLayout.cshtml";
+}
+
+<div class="container py-4">
+    <h1>@ViewBag.ShoppingCart</h1>
+    <div id="cart-items"></div>
+    <div id="cart-total"></div>
+    <button id="checkout-btn" class="btn btn-success btn-lg" onclick="goToCheckout()">@ViewBag.Checkout</button>
+</div>
+
+<script src="~/js/cart.js"></script>

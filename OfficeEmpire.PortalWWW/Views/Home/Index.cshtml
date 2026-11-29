@@ -1,0 +1,89 @@
+﻿
+<head>
+    <style>
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.5);
+            margin: 3px;
+        }
+
+        .carousel-indicators .active {
+            background-color: #000;
+        }
+
+        .bg-light-purple {
+            background-color: #e6e6fa; /* Jasny fiolet tylko dla drugiego slajdu */
+        }
+
+        .bg-info-subtle {
+            background-color: lightblue; /* Jasny niebieski tylko dla pierwszego slajdu */
+        }
+
+        .bg-custom-green {
+            background-color: #e8f7e8;
+        }
+
+        .carousel-control-prev, .carousel-control-next {
+            display: none;
+        }
+    </style>
+</head>
+
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="container py-5">
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-12 col-md-4">
+                        <div class="bg-info-subtle rounded-4 p-4 h-100">
+                            <h2 class="fw-bold">@ViewBag.Carousel1_Title</h2>
+                            <p>@ViewBag.Carousel1_Content</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <img src="content/karuzelap1.png" class="img-fluid rounded-4 w-100 h-100 object-fit-cover" alt="Arkivbild">
+                    </div>
+                    <div class="col-12 col-md-4 d-flex flex-column justify-content-between">
+                        <img src="content/karuzelap2.png" class="img-fluid rounded-4 mb-3" alt="Produkty">
+                        <a href="#" class="btn btn-dark text-white fw-semibold rounded-pill py-2 w-100 text-center">
+                            @ViewBag.Carousel1_Button
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <div class="container py-5">
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-12 col-md-4">
+                        <div class="bg-light-purple rounded-4 p-4 h-100">
+                            <h2 class="fw-bold">@ViewBag.Carousel2_Title</h2>
+                            <p>@ViewBag.Carousel2_Content</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <img src="content/karuzelaO1.png" class="img-fluid rounded-4 w-100 h-100 object-fit-cover" alt="Cleaning equipment">
+                    </div>
+                    <div class="col-12 col-md-4 d-flex flex-column justify-content-between">
+                        <img src="content/karuzelaO2.png" class="img-fluid rounded-4 mb-3" alt="Cleaning products">
+                        <a href="#" class="btn btn-dark text-white fw-semibold rounded-pill py-2 w-100 text-center">
+                            @ViewBag.Carousel2_Button
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@await Html.PartialAsync("NewsRazor", (IEnumerable<OfficeEmpire.Data.Data.CMS.News>)ViewBag.ModelNews)

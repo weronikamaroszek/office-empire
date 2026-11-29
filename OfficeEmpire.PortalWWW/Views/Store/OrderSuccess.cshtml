@@ -1,0 +1,79 @@
+﻿@model List<OfficeEmpire.Data.Data.Store.Order>
+@{
+    ViewData["Title"] = "Order Confirmation";
+    Layout = "~/Views/Shared/_StoreLayout.cshtml";
+    var customer = ViewBag.Customer as OfficeEmpire.Data.Data.Store.Customer;
+    var totalAmount = (decimal)ViewBag.TotalAmount;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="text-center mb-4">
+                <div class="display-1 text-success">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <h1 class="text-success">@ViewBag.OrderPlaced</h1>
+                <p class="lead">@ViewBag.Thankyouforshopping</p>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>@ViewBag.OrderDetails</h5>
+                </div>
+                <div class="card-body">
+                    <h6>@ViewBag.CustomerInformation</h6>
+                    <p>
+                        <strong>@customer?.FirstName @customer?.LastName</strong><br>
+                        @customer?.Email<br>
+                        @customer?.PhoneNumber<br>
+                        @customer?.Address
+                    </p>
+                    @if (!string.IsNullOrEmpty(customer?.Notes))
+                    {
+                        <p><strong>@ViewBag.Notes</strong> @customer.Notes</p>
+                    }
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>@ViewBag.OrderedItems</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var order in Model)
+                    {
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <strong>@order.Product?.Name</strong><br>
+                                <small class="text-muted">@ViewBag.Quantity @order.Quantity</small>
+                            </div>
+                            <div>
+                                <strong>$@order.TotalAmount.ToString("0.00")</strong>
+                            </div>
+                        </div>
+                    }
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <h5>Total: $@totalAmount.ToString("0.00")</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="/Store" class="btn btn-primary">@ViewBag.ContinueShopping</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Clear cart after successful order
+    localStorage.removeItem('cart');
+
+    // Update cart counter
+    const cartBtn = document.querySelector('a[href="/Store/Cart"] span strong');
+    if (cartBtn) {
+        cartBtn.textContent = 'Cart (0)';
+    }
+</script>

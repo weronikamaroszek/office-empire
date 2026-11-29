@@ -1,0 +1,90 @@
+﻿@model OfficeEmpire.Data.Data.Store.ReturnProduct
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<div class="text-center alert alert-danger" role="alert">
+    Delete the return product
+</div>
+
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-danger mb-4">
+            <div class="card-header text-white fw-bold" style="background-color: #dc3545;">
+                <i class="bi bi-exclamation-triangle me-2"></i> Warning
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Are you sure you want to delete this return product?</h5>
+                <p class="card-text">This action cannot be undone.</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered border-dark">
+                <thead class="text-center" style="background-color: forestgreen; color: floralwhite;">
+                    <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-bold">
+                            @Html.DisplayNameFor(model => model.Customer)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.Customer.Email)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">
+                            @Html.DisplayNameFor(model => model.Product)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.Product.Code)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">
+                            @Html.DisplayNameFor(model => model.Quantity)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.Quantity)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">
+                            @Html.DisplayNameFor(model => model.ReturnDate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.ReturnDate)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">
+                            @Html.DisplayNameFor(model => model.Reason)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.Reason)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <form asp-action="Delete" class="mt-4">
+            <input type="hidden" asp-for="IdReturn" />
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-danger text-white fw-bold py-2 px-4 rounded me-2">
+                    <i class="bi bi-trash me-2"></i> Delete
+                </button>
+                <a asp-action="Index" class="btn btn-secondary text-white fw-bold py-2 px-4 rounded">
+                    <i class="bi bi-arrow-left me-2"></i> Back to List
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

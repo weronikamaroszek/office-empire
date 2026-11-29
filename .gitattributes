@@ -1,0 +1,3 @@
+# GitHub language statistics: count C# as the main language
+*.cshtml linguist-detectable=false
+**/wwwroot/lib/** linguist-vendored

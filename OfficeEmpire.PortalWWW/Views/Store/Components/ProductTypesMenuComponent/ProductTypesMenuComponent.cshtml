@@ -1,0 +1,40 @@
+﻿@model IEnumerable<OfficeEmpire.Data.Data.Store.ProductType>
+
+<!-- Style linków subcategory -->
+<style>
+    .subcategory-link {
+        color: #666;
+        text-decoration: none;
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border: 1px solid #ccc;
+        border-radius: 0.25rem;
+        font-size: 0.9rem;
+    }
+
+        .subcategory-link:hover {
+            color: #000 !important;
+            text-decoration: underline !important;
+            border-color: #000;
+        }
+</style>
+
+<!-- Menu typów produktów -->
+<div class="bg-light border-top border-bottom py-2">
+    <div class="container-fluid px-3 px-sm-4 px-md-5 custom-container my-4">
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            @if (Model != null)
+            {
+                @foreach (var item in Model)
+                {
+                    <a asp-controller="Store"
+                       asp-action="Subcategories"
+                       asp-route-id="@item.IdProductType"
+                       class="subcategory-link text-nowrap">
+                        @item.Name
+                    </a>
+                }
+            }
+        </div>
+    </div>
+</div>

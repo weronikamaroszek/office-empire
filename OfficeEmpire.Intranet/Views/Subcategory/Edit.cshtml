@@ -1,0 +1,53 @@
+﻿@model OfficeEmpire.Data.Data.Store.Subcategory
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="text-center alert alert-success" role="alert">
+    Edit the subcategory
+</div>
+
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdSubcategory" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label fw-bold p-2 w-100 text-white mb-2" style="background-color: forestgreen;">Subcategory Name</label>
+                <input asp-for="Name" class="form-control border-dark" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label fw-bold p-2 w-100 text-white mb-2" style="background-color: forestgreen;">Description</label>
+                <input asp-for="Description" class="form-control border-dark" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="IdProductType" class="control-label fw-bold p-2 w-100 text-white mb-2" style="background-color: forestgreen;">Product Type</label>
+                <select asp-for="IdProductType" class="form-control border-dark" asp-items="ViewBag.IdProductType"></select>
+                <span asp-validation-for="IdProductType" class="text-danger"></span>
+            </div>
+
+            <div class="form-group d-flex justify-content-center mt-4 mb-3">
+                <button type="submit" class="btn btn-success text-white fw-bold py-2 px-4 rounded me-2">
+                    <i class="bi bi-save me-2"></i> Save
+                </button>
+                <a asp-action="Index" class="btn btn-secondary text-white fw-bold py-2 px-4 rounded">
+                    <i class="bi bi-arrow-left me-2"></i> Back to List
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

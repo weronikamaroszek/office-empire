@@ -1,0 +1,216 @@
+/* Basic responsive font settings */
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px; /* Space for footer */
+}
+
+/* Focus states for accessibility */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+/* Top info bar icons */
+.top-info-bar .bi {
+    font-size: 1.3rem; /* The Bootstrap Icons are larger in the top info bar */
+}
+
+@media (max-width: 768px) {
+    .top-info-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+    }
+
+        .top-info-bar .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .top-info-bar .info-item i {
+                font-size: 1.2rem;
+            }
+}
+
+
+/* Container layouts */
+.container {
+    max-width: 1200px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.custom-container {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Dropdown enhancements (rozwijane menu) */
+.dropdown-menu {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Custom dropdown item styling */
+.dropdown-item {
+    color: #000 !important; /* Forces black text */
+    text-decoration: none;
+    background-color: transparent; /* Removes Bootstrap's hover background */
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 1rem;
+    position: relative;
+}
+
+    .dropdown-item:hover,
+    .dropdown-item:focus,
+    .dropdown-item:active {
+        color: #000; /* Maintains black text on hover/focus */
+        background-color: transparent; /* Prevents background color change */
+        text-decoration: underline; /* Adds underline on hover instead */
+    }
+
+    /* Items with counters on the right - favorites */
+    .dropdown-item.with-counter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .dropdown-item.with-counter:hover {
+            text-decoration: none;
+        }
+
+        .dropdown-item.with-counter span:first-child:hover {
+            text-decoration: underline;
+        }
+
+/* Remove default focus styles for account button */
+.account-btn:focus,
+.account-btn:active {
+    box-shadow: none; /* Removes Bootstrap's default focus outline */
+}
+
+/* Toggle switch styling */
+.form-switch .form-check-input {
+    background-color: #ccc; /* Gray for unchecked state */
+    border-color: #ccc;
+    cursor: pointer;
+}
+
+    .form-switch .form-check-input:checked {
+        background-color: #7dfa93; /* Green for checked state */
+        border-color: #7dfa93;
+    }
+
+/* Form input focus states */
+.form-control:focus,
+.input-group input.form-control:focus {
+    box-shadow: none;
+    outline: none;
+    border-color: #f8f9fa;
+}
+/*cart*/
+.btn-success {
+    background-color: #7dfa93 !important;
+    border-color: #7dfa93 !important;
+    color: #000 !important;
+}
+
+    .btn-success:hover {
+        background-color: #6ae280 !important; /* Slightly darker green on hover */
+        border-color: #6ae280 !important;
+    }
+
+/* Category item styling (left menu) */
+.category-item {
+    padding-left: 30px;
+    transition: background-color 0.2s ease;
+}
+
+    .category-item:hover {
+        background-color: #f0f0f0 !important;
+    }
+
+/* Category indicator styling */
+.category-indicator {
+    position: absolute; /* This allows us to place the bar exactly where we want it */
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%); /* Centers the bar vertically */
+    width: 10px;
+    height: 80%;
+    border-radius: 10px;
+}
+
+/* Category text styling */
+.category-text {
+    color: #000;
+    font-weight: bold;
+}
+
+/* Different color indicators */
+.blue-indicator {
+    background-color: #42a5f5;
+}
+
+.light-blue-indicator {
+    background-color: #90caf9;
+}
+
+.purple-indicator {
+    background-color: #ce93d8;
+}
+
+.pink-indicator {
+    background-color: #f48fb1;
+}
+
+.dark-pink-indicator {
+    background-color: #f06292;
+}
+
+.orange-indicator {
+    background-color: #ffb74d;
+}
+
+.dark-orange-indicator {
+    background-color: #ffa726;
+}
+
+.black-indicator {
+    background-color: #212121;
+}
+
+/* Responsywnosc na mobilnych */
+
+.navbar-brand img,
+.logo-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 576px) {
+    .navbar-brand img,
+    .logo-img {
+        max-width: 70%;
+        margin: 0 auto;
+    }
+}
+
+

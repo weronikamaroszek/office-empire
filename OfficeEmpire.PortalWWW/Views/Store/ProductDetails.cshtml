@@ -1,0 +1,81 @@
+﻿
+@model OfficeEmpire.Data.Data.Store.Product //jeden produkt
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "~/Views/Shared/_StoreLayout.cshtml";
+}
+<!-- Ukryty kontener z danymi produktu -->
+<div id="product-data" style="display: none;"
+     data-product-id="@Model.IdProduct"
+     data-product-name="@Model.Name"
+     data-product-price="@Model.Price"
+     data-product-image="@Model.PhotoUrl">
+</div>
+
+<div class="container py-4">
+    <div class="row">
+        <!-- Left: Image -->
+        <div class="col-md-6">
+            <div style="background: #f5f5f5; padding: 40px; text-align: center; border-radius: 10px;">
+                @if (!string.IsNullOrEmpty(Model.PhotoUrl))
+                {
+                    <img src="@Model.PhotoUrl" alt="@Model.Name" style="max-width: 100%; max-height: 400px;">
+                }
+                else
+                {
+                    <div style="color: #ccc; font-size: 3rem;">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Right: Product Info -->
+        <div class="col-md-6" style="background: #f0f0f5; padding: 30px; border-radius: 10px;">
+            <!-- Supplier -->
+            @if (Model.Supplier != null)
+            {
+                <div style="color: #666; margin-bottom: 10px;">@Model.Supplier.SupplierName</div>
+            }
+
+            <!-- Product Name -->
+            <h1 style="font-size: 1.8rem; margin-bottom: 20px;">@Model.Name</h1>
+
+            <!-- Stock Info -->
+            @if (ViewBag.Inventory != null)
+            {
+                var inventory = (OfficeEmpire.Data.Data.Store.Inventory)ViewBag.Inventory;
+                <div style="margin-bottom: 10px;">
+                    <i class="bi bi-check-circle-fill" style="color: green;"></i>
+                    <span>More than @inventory.QuantityAvailable in stock</span>
+                </div>
+            }
+
+            <div style="margin-bottom: 10px;">
+                <i class="bi bi-arrow-return-left"></i>
+                <span>@ViewBag.Freereturnshippingonthisitem</span>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+                <i class="bi bi-truck" style="color: green;"></i>
+                <span>@ViewBag.days</span>
+            </div>
+
+            <!-- Price -->
+            <div style="margin-bottom: 30px;">
+                <span style="font-size: 3rem; font-weight: bold; color: #ff6b35;">@Model.Price.ToString("0.##")</span>
+                <span style="color: #666; font-size: 1.2rem;">$/pc</span>
+                <br>
+                <small style="color: #666;">@ViewBag.Incltax</small>
+            </div>
+
+            <!-- Buy Section -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <input type="number" value="1" min="1" style="width: 60px; padding: 10px; text-align: center; border: 1px solid #ddd; border-radius: 5px;">
+                <button onclick="addToCart()" style="background: #2c5530; color: white; border: none; padding: 12px 30px; border-radius: 5px; font-size: 1.1rem; cursor: pointer;">@ViewBag.Buy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/product-details.js"></script>

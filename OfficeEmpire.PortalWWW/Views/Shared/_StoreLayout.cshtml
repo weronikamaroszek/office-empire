@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - OfficeEmpire.PortalWWW</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/OfficeEmpire.PortalWWW.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <!-- Górny pasek informacyjny z danymi kontaktowymi i dostawy.
+             Top info bar with contact details and delivery information. -->
+    <div class="bg-white py-3 py-sm-3">
+        <div class="container px-3 px-sm-4 px-md-5">
+            <div class="row g-2 g-md-4 justify-content-between">
+                <div class="col-12 col-sm-6 col-md-auto d-flex align-items-center mb-2 mb-md-0">
+                    <i class="bi bi-telephone me-2 me-md-3"></i>
+                    <span>
+                        <strong>@ViewBag.PhoneTitle</strong><br />
+                        <small class="text-muted">@ViewBag.WeekdaysTime</small>
+                    </span>
+                </div>
+                <div class="col-12 col-sm-6 col-md-auto d-flex align-items-center mb-2 mb-md-0">
+                    <i class="bi bi-truck me-2 me-md-3"></i>
+                    <span>
+                        <strong>@ViewBag.FreeDeliveryTitle</strong><br />
+                        <small class="text-muted">@ViewBag.FreeDelivery</small>
+                    </span>
+                </div>
+                <div class="col-12 col-sm-6 col-md-auto d-flex align-items-center mb-2 mb-md-0">
+                    <i class="bi bi-clock me-2 me-md-3"></i>
+                    <span>
+                        <strong>@ViewBag.FastDeliveryTitle</strong><br />
+                        <small class="text-muted">@ViewBag.FastDelivery</small>
+                    </span>
+                </div>
+                <div class="col-12 col-sm-6 col-md-auto d-flex align-items-center mb-2 mb-md-0">
+                    <i class="bi bi-credit-card me-2 me-md-3"></i>
+                    <span>
+                        <strong>@ViewBag.EasyPaymentTitle</strong><br />
+                        <small class="text-muted">@ViewBag.EasyPayment</small>
+                    </span>
+                </div>
+                <div class="col-12 col-sm-6 col-md-auto d-flex align-items-center mb-2 mb-md-0">
+                    <i class="bi bi-house-heart me-2 me-md-3"></i>
+                    <span>
+                        <strong>@ViewBag.HomeDeliveryTitle</strong><br />
+                        <small class="text-muted">@ViewBag.HomeDelivery</small>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+
+
+
+    <!-- Pasek nawigacyjny z logo, wyszukiwarką, kontem użytkownika i koszykiem.
+         Navbar with logo, search bar, user account dropdown, and shopping cart. -->
+    <div class="container-fluid px-3 px-sm-4 px-md-5 custom-container py-3 py-md-4">
+        <div class="row align-items-center">
+            <!-- Logo firmy.
+                 Company logo. -->
+            <div class="col-12 col-sm-6 col-md-3 col-lg-2 text-center text-md-start mb-3 mb-md-0">
+                <a href="/" class="text-decoration-none">
+                    <img src="~/content/LOGO2.png" alt="Office Empire WM" height="90" class="d-inline-block img-fluid logo-img">
+                </a>
+            </div>
+
+            <!-- Wyszukiwarka produktów.
+                Product search bar. -->
+            <div class="col-12 col-sm-12 col-md-5 col-lg-6 mb-3 mb-md-0">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0 rounded-start">
+                        <i class="bi bi-search-heart fs-5"></i>
+                    </span>
+                    <input type="text" class="form-control bg-light border-0 rounded-end py-2 py-md-3 fs-5" placeholder="@ViewBag.SearchPlaceholder">
+                </div>
+            </div>
+
+            <!-- Menu użytkownika z opcjami konta.
+                User menu with account options. -->
+            <div class="col-6 col-sm-6 col-md-2 col-lg-2 text-end">
+                <div class="dropdown">
+                    <button class="btn dropdown-toggle text-dark fs-5 py-2 py-md-2 account-btn" type="button" id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person fs-4"></i>
+                        <span class="ms-2 d-none d-sm-inline-block">@ViewBag.Account</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end p-2 p-sm-3 rounded-3" style="width: 240px;" aria-labelledby="accountDropdown">
+
+                        <!-- Opcje konta użytkownika.
+                             User account options. -->
+                        <a asp-area="" asp-controller="Home" asp-action="CustomerProfile" class="dropdown-item">@ViewBag.MyAccount</a>
+                        <a href="/Store/Favorites" class="dropdown-item with-counter">
+                            <span>@ViewBag.Favorites</span>
+                            <span><i class="bi bi-heart-fill text-danger"></i> <span id="favorites-count">0</span></span>
+                        </a>
+                        <a href="#" class="dropdown-item py-2 menu-item">@ViewBag.PurchaseHistory</a>
+                        <a href="#" class="dropdown-item py-2 menu-item">@ViewBag.Settings</a>
+
+                        <div class="dropdown-divider my-2 my-sm-3"></div>
+
+                        <!-- Przełącznik między kontem firmowym a prywatnym.
+                             Toggle between business and personal account. -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>@ViewBag.ToggleBusinessLabel</strong>
+                                <div class="small text-muted">@ViewBag.ToggleBusinessNote</div>
+                            </div>
+
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="accountTypeSwitch" style="width: 3em; height: 1.5em;">
+                                <label class="form-check-label" for="accountTypeSwitch"></label>
+                            </div>
+
+                            <div class="text-end">
+                                <span class="text-muted">@ViewBag.TogglePersonalLabel</span>
+                                <div class="small text-muted">@ViewBag.TogglePersonalNote</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Przycisk koszyka zakupowego.
+                 Shopping cart button. -->
+            <div class="col-6 col-sm-6 col-md-2 col-lg-2 text-end">
+                <a href="/Store/Cart" class="btn btn-success rounded px-2 px-sm-3 px-md-4 px-lg-5 py-1 py-sm-2 py-md-3 fs-6 fs-md-5">
+                    <i class="bi bi-cart fs-4"></i>
+                    <span class="ms-2 d-none d-sm-inline-block"><strong>@ViewBag.Cart</strong></span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Menu typów produktów -->
+    <div class="bg-light border-top border-bottom py-2">
+        <div class="container-fluid px-3 px-sm-4 px-md-5 custom-container my-4">
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                @if (ViewBag.ModelType != null)
+                {
+                    foreach (var item in (IEnumerable<OfficeEmpire.Data.Data.Store.ProductType>)ViewBag.ModelType)
+                    {
+                        <a asp-controller="Store"
+                           asp-action="Subcategories"
+                           asp-route-id="@item.IdProductType"
+                           class="btn btn-outline-secondary btn-sm text-nowrap px-3">
+                            @item.Name
+                        </a>
+
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Sekcja główna z podziałem na kolumny: boczne menu i zawartość -->
+    <div class="container-fluid px-3 px-sm-4 px-md-5 custom-container my-4">
+        <div class="row">
+            <!-- Lewa kolumna -->
+            <div class="col-lg-3">
+                <div class="mb-3">
+                    <span class="fw-bold">@ViewBag.SectionExtrasTitle</span>
+                </div>
+
+                <div class="mb-4">
+                    @await Html.PartialAsync("Links", (IEnumerable<OfficeEmpire.Data.Data.CMS.Side>)ViewBag.ModelSide)
+                </div>
+
+                <!-- Funkcje z zaznaczeniami - zalety zakupów.
+                    Features with checkmarks - shopping benefits. -->
+                <div class="mb-4">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <small>@ViewBag.BenefitFreeShipping</small>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <small>@ViewBag.BenefitFastDelivery</small>
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <small>@ViewBag.BenefitBusinessPayment</small>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <small>@ViewBag.BenefitPersonalPayment</small>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <a asp-area="" asp-controller="Store" asp-action="Promotions" class="btn btn-outline-secondary w-100 mb-3">@ViewBag.SeeOurPromotions</a>
+                </div>
+            </div>
+
+            <!-- Prawa kolumna: główna zawartość -->
+            <div class="col-lg-9">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Stopka strony z informacjami o firmie i linkami.
+         Page footer with company information and links. -->
+    <footer class="bg-light pt-4 pt-md-5 pb-3 mt-4 mt-md-5 border-top">
+        <div class="container-fluid px-3 px-sm-4 px-md-5 custom-container">
+            <div class="row">
+                <!-- Logo firmy w stopce.
+                     Company logo in footer. -->
+                <div class="col-12 col-md-3 mb-4">
+                    <a href="/" class="d-inline-block mb-3">
+                        <img src="~/content/LOGO.png" alt="Office Empire WM" height="60" class="img-fluid logo-img">
+                    </a>
+                </div>
+
+                <!-- Sekcja obsługi klienta.
+                     Customer service section. -->
+                <div class="col-6 col-md-3 mb-4">
+                    <h5 class="mb-2 mb-md-3 fw-bold fs-6 fs-md-5">@ViewBag.FooterCustomerServiceTitle</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-1 mb-md-2"><a href="mailto:customerservice@officeempireWM.com" class="text-decoration-none text-dark fs-7 fs-md-6">@ViewBag.FooterEmail</a></li>
+                        <li class="mb-1 mb-md-2 fs-7 fs-md-6">@ViewBag.FooterPhone</li>
+                        <li class="mb-1 mb-md-2 fs-7 fs-md-6">@ViewBag.FooterHours</li>
+                    </ul>
+
+                    <!-- Przełącznik między firmą a osobą prywatną w stopce.
+                         Business/personal account toggle in footer. -->
+                    <h5 class="mb-2 mb-md-3 mt-3 mt-md-4 fw-bold fs-6 fs-md-5">@ViewBag.FooterShopAsTitle</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <div>
+                            <div class="fs-7 fs-md-6">@ViewBag.FooterBusinessLabel</div>
+                            <div class="small text-muted">@ViewBag.FooterBusinessNote</div>
+                        </div>
+
+                        <div class="form-check form-switch mx-2 mx-md-3">
+                            <input class="form-check-input" type="checkbox" id="footerAccountSwitch" style="width: 3em; height: 1.5em;">
+                        </div>
+
+                        <div>
+                            <div class="fs-7 fs-md-6">@ViewBag.FooterPersonalLabel</div>
+                            <div class="small text-muted">@ViewBag.FooterPersonalNote</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sekcja zakupów - linki do stron informacyjnych.
+                      Shopping section - links to information pages. -->
+                <div class="col-6 col-md-2 mb-4">
+                    <h5 class="mb-3 fw-bold">@ViewBag.FooterShopWithUsTitle</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a asp-area="" asp-controller="Home" asp-action="CustomerProfile" class="text-decoration-none text-dark">@ViewBag.FooterMyAccount</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterTerms</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBecomeMember</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterReturns</a></li>
+                        <li class="mb-2"><a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-dark">@ViewBag.FooterPrivacyPolicy</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterCookies</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterFAQ</a></li>
+                        <li class="mb-2"><a asp-area="" asp-controller="Home" asp-action="AboutCompany" class="text-decoration-none text-dark">@ViewBag.FooterAboutUs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sekcja kategorii produktów.
+                      Product categories section. -->
+                <div class="col-6 col-md-2 mb-4">
+                    <h5 class="mb-3 fw-bold">@ViewBag.FooterCategoriesTitle</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a asp-area="" asp-controller="Home" asp-action="OfficeAndPaper" class="text-decoration-none text-dark">@ViewBag.CategoryOffice</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.CategoryCleaning</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.CategoryDrinksKitchen</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.CategorySchoolHobby</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.CategoryFurniture</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.CategorySafety</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.CategoryIT</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.CategoryInkToner</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sekcja marek produktów.
+                     Product brands section. -->
+                <div class="col-6 col-md-2 mb-4">
+                    <h5 class="mb-3 fw-bold">@ViewBag.FooterBrandsTitle</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandAvery</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandBallograf</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandCoffeeQueen</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandDell</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandDymo</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandHP</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandKatrin</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandLogitech</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">@ViewBag.FooterBrandViewAll</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Informacje o firmie i dane kontaktowe.
+                 Company information and contact details. -->
+            <div class="row mt-3 mt-md-4 pt-3 pt-md-4 border-top">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="mb-1">@ViewBag.FooterCompanyLine1</p>
+                    <p class="mb-1">@ViewBag.FooterCompanyLine2</p>
+                    <p class="mb-1">@ViewBag.FooterCompanyLine3</p>
+                    <p class="mb-1">@ViewBag.FooterCompanyLine4</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/store.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

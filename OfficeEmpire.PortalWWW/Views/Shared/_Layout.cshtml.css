@@ -1,0 +1,88 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+/*-----------------------------------------------
+ * PODSTAWOWE ELEMENTY STRONY
+ * BASIC PAGE ELEMENTS
+ *-----------------------------------------------*/
+
+/* Style dla linków - podstawowy kolor linków używany na całej stronie
+   Styles for links - basic link color used throughout the site */
+a {
+    color: #0077cc;
+}
+
+    /* Style dla marki nawigacyjnej - zapewnia odpowiednie zachowanie tekstu przy różnych rozmiarach ekranu
+   Navbar brand styles - ensures proper text behavior at different screen sizes */
+    a.navbar-brand {
+        white-space: normal; /* Pozwala na zawijanie tekstu / Allows text wrapping */
+        text-align: center; /* Wyśrodkowuje tekst / Centers the text */
+        word-break: break-all; /* Łamie słowa w dowolnym miejscu gdy potrzeba / Breaks words at any point if needed */
+    }
+
+/*-----------------------------------------------
+ * PRZYCISKI I ELEMENTY NAWIGACYJNE
+ * BUTTONS AND NAVIGATION ELEMENTS
+ *-----------------------------------------------*/
+
+/* Style dla podstawowego przycisku - kolory zgodne z motywem strony
+   Styles for primary button - colors consistent with site theme */
+.btn-primary {
+    color: #fff; /* Biały tekst / White text */
+    background-color: #1b6ec2; /* Niebieskie tło / Blue background */
+    border-color: #1861ac; /* Ciemniejsze niebieskie obramowanie / Darker blue border */
+}
+
+/* Style dla aktywnych elementów nawigacji tabletowej
+   Styles for active pill navigation elements */
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #fff; /* Biały tekst dla aktywnych elementów / White text for active elements */
+    background-color: #1b6ec2; /* Niebieskie tło dla aktywnych elementów / Blue background for active elements */
+    border-color: #1861ac; /* Ciemniejsze niebieskie obramowanie / Darker blue border */
+}
+
+/* Style dla przycisku akceptacji polityki - dopasowuje rozmiar tekstu
+   Styles for policy acceptance button - adjusts text size */
+button.accept-policy {
+    font-size: 1rem; /* Standardowy rozmiar czcionki / Standard font size */
+    line-height: inherit; /* Dziedziczy wysokość linii z rodzica / Inherits line height from parent */
+}
+
+/*-----------------------------------------------
+ * OBRAMOWANIA I EFEKTY WIZUALNE
+ * BORDERS AND VISUAL EFFECTS
+ *-----------------------------------------------*/
+
+/* Dodaje górną granicę o określonym kolorze
+   Adds a top border with specific color */
+.border-top {
+    border-top: 1px solid #e5e5e5; /* Jasny szary kolor granicy / Light gray border color */
+}
+
+/* Dodaje dolną granicę o określonym kolorze
+   Adds a bottom border with specific color */
+.border-bottom {
+    border-bottom: 1px solid #e5e5e5; /* Jasny szary kolor granicy / Light gray border color */
+}
+
+/* Dodaje efekt cienia do elementu - delikatny cień dla głębi wizualnej
+   Adds shadow effect to element - subtle shadow for visual depth */
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05); /* Parametry cienia: przesunięcie-x, przesunięcie-y, rozmycie, kolor
+                                                      Shadow parameters: x-offset, y-offset, blur, color */
+}
+
+/*-----------------------------------------------
+ * STOPKA STRONY
+ * PAGE FOOTER
+ *-----------------------------------------------*/
+
+/* Style dla stopki strony - pozycjonowanie na dole strony
+   Styles for page footer - positioning at bottom of page */
+.footer {
+    position: absolute; /* Absolutne pozycjonowanie względem rodzica / Absolute positioning relative to parent */
+    bottom: 0; /* Przyklejone do dołu / Stuck to the bottom */
+    width: 100%; /* Pełna szerokość / Full width */
+    white-space: nowrap; /* Zapobiega zawijaniu tekstu / Prevents text wrapping */
+    line-height: 60px; /* Wysokość linii dla wyrównania tekstu / Line height for text alignment */
+}
