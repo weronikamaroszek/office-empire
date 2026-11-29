@@ -18,6 +18,7 @@ using OfficeEmpire.Intranet.Models;
 
 namespace OfficeEmpire.Intranet.Areas.Identity.Pages.Account
 {
+    [AllowAnonymous]
     public class LoginModel : PageModel
     {
         private readonly SignInManager<ApplicationUser> _signInManager;

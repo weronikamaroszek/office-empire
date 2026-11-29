@@ -26,6 +26,14 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 .AddRoles<IdentityRole>() // <-- dodajemy wsparcie dla ról (Admin, Employee itd.)
 .AddEntityFrameworkStores<OfficeEmpireIntranetContext>(); // <-- Identity korzysta z naszej bazy Intranetu
 
+// Cały intranet wymaga zalogowania (wyjątki oznaczone [AllowAnonymous]: logowanie, rejestracja, strona błędu)
+builder.Services.AddAuthorization(options =>
+{
+    options.FallbackPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+});
+
 // Dodaje obsługę kontrolerów i widoków (standard MVC)
 builder.Services.AddControllersWithViews();
 
