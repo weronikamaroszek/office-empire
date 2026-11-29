@@ -60,15 +60,20 @@ C# · .NET 8 · ASP.NET Core MVC · ASP.NET Core Identity · Entity Framework Co
 
 ## Getting started
 
-Requirements: Visual Studio 2022 with the **ASP.NET and web development** workload, .NET 8 SDK, SQL Server LocalDB.
+Requirements: Visual Studio 2022 with the **ASP.NET and web development** workload, .NET 8 SDK, SQL Server LocalDB, SQL Server Management Studio.
 
 1. Clone the repository and open `OfficeEmpire.sln`.
-2. Create the databases from migrations (Package Manager Console):
+2. Restore the sample store database (products, categories, promotions, CMS content – fictional demo data): in SSMS connect to `(localdb)\mssqllocaldb`, right-click **Databases** → **Restore Database** → **Device** → **…** → **Add** → select `database/OfficeEmpireContext-2025.bak`.
+
+   Alternatively, create an empty store database from migrations (Package Manager Console):
    ```
    Update-Database -Project OfficeEmpire.Data -StartupProject OfficeEmpire.PortalWWW -Context OfficeEmpireContext
+   ```
+3. Create the intranet users database from migrations:
+   ```
    Update-Database -Project OfficeEmpire.Intranet -StartupProject OfficeEmpire.Intranet -Context OfficeEmpireIntranetContext
    ```
    Connection strings are in `appsettings.json` of both web projects (default `(localdb)\mssqllocaldb`).
-3. Set `OfficeEmpire.PortalWWW` and `OfficeEmpire.Intranet` as startup projects (Solution → Properties → Multiple startup projects) and run.
+4. Set `OfficeEmpire.PortalWWW` and `OfficeEmpire.Intranet` as startup projects (Solution → Properties → Multiple startup projects) and run.
 
 On first start the intranet creates the Admin and Employee roles and a demo administrator account (`admin@office.com`, password in `OfficeEmpire.Intranet/Program.cs`) – for local demo use only.
